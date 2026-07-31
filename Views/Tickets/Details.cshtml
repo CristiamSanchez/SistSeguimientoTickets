@@ -1,0 +1,109 @@
+@model SistemaSeguimientoTickets.Models.TicketASeguir
+
+@{
+    ViewData["Title"] = "Detalle del Ticket";
+    var historial = ViewBag.Historial as List<SistemaSeguimientoTickets.Models.HistorialTicket>;
+}
+
+<h2 class="text-white bg-secondary p-2">Detalle del Ticket</h2>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <strong>@Model.NumeroTicket</strong> - @Model.Asunto
+    </div>
+
+    <div class="card-body">
+        <p><strong>Creado por:</strong> @Model.NomCreoTicket</p>
+        <p><strong>Estado:</strong> @Model.EstadoTicket?.DescEstado</p>
+        <p><strong>Prioridad:</strong> @Model.PrioridadTicket?.DescPrioridad</p>
+        <p><strong>Fecha Ticket:</strong> @Model.FechaTicket.ToString("dd/MM/yyyy HH:mm")</p>
+        <p><strong>Primera Respuesta:</strong> @(Model.FechaPrimeraRespuesta?.ToString("dd/MM/yyyy HH:mm") ?? "Pendiente")</p>
+        <p><strong>Fecha Resolución:</strong> @(Model.FechaResolucion?.ToString("dd/MM/yyyy HH:mm") ?? "Pendiente")</p>
+        <p><strong>Fecha Cierre:</strong> @(Model.FechaCierre?.ToString("dd/MM/yyyy HH:mm") ?? "Pendiente")</p>
+        <p><strong>Producto/Módulo:</strong> @Model.ProductoModulo?.NombreProductoModulo</p>
+        <hr />
+
+        <p><strong>Descripción:</strong></p>
+        <p>@Model.DescTicket</p>
+
+        <p><strong>Observaciones:</strong></p>
+        <p>@Model.Observaciones</p>
+    </div>
+</div>
+
+<h4 class="mt-4 text-white">Línea de Tiempo del Ticket</h4>
+<div class="card mb-4 shadow-sm">
+    <div class="card-header bg-success text-white fw-bold">
+        Fechas clave SLA
+    </div>
+
+    <div class="card-body">
+        <div class="row text-center">
+
+            <div class="col-md-3">
+                <small class="text-muted">Creación </small>
+                <div class="fw-bold">
+                    @Model.FechaTicket.ToString("dd/MM/yyyy HH:mm")
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <small class="text-muted">Primera respuesta</small>
+                <div class="fw-bold">
+                    @(Model.FechaPrimeraRespuesta?.ToString("dd/MM/yyyy HH:mm") ?? "Pendiente")
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <small class="text-muted">Resolución</small>
+                <div class="fw-bold">
+                    @(Model.FechaResolucion?.ToString("dd/MM/yyyy HH:mm") ?? "Pendiente")
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <small class="text-muted">Cierre</small>
+                <div class="fw-bold">
+                    @(Model.FechaCierre?.ToString("dd/MM/yyyy HH:mm") ?? "Pendiente")
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@if (historial != null && historial.Any())
+{
+    <div class="timeline">
+        @foreach (var item in historial.OrderBy(h => h.FechaCambio))
+        {
+            <div class="timeline-item">
+                <div class="timeline-date bg-secondary text-white">
+                    @item.FechaCambio.ToString("dd/MM/yyyy HH:mm")
+                </div>
+
+                <div class="timeline-content">
+                    <h6>@item.EstadoNuevo?.DescEstado</h6>
+
+                    <p class="mb-1">
+                        @(string.IsNullOrWhiteSpace(item.Comentario)
+                            ? "Sin comentario registrado."
+                            : item.Comentario)
+                    </p>
+
+                    <small class="text-muted">
+                        Usuario: @item.UsuarioCambio
+                    </small>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        No hay historial registrado para este ticket.
+    </div>
+}
+
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

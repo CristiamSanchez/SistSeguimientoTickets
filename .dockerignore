@@ -1,0 +1,13 @@
+bin/
+obj/
+.git/
+.github/
+.vs/
+.vscode/
+**/*.user
+**/*.suo
+**/*.db
+**/*.sqlite
+**/*.pdb
+Dockerfile
+README.md

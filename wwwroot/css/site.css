@@ -1,0 +1,115 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding-bottom: 80px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+.timeline {
+    border-left: 3px solid #0d6efd;
+    margin-left: 20px;
+    padding-left: 20px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -31px;
+    top: 5px;
+    width: 16px;
+    height: 16px;
+    background-color: #0d6efd;
+    border-radius: 50%;
+}
+
+.timeline-date {
+    font-weight: bold;
+    color: #0d6efd;
+    margin-bottom: 5px;
+}
+
+.timeline-content {
+    background: rgba(255, 255, 255, 0.90);
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.container {
+  flex: 1 0 auto;
+}
+
+.footer {
+  position: static;
+  margin-top: auto;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+}
+.navbar-bnd {
+    background: linear-gradient(90deg, #006b3f, #008f5a);
+}
+
+.navbar .menu-link {
+    color: rgba(255, 255, 255, 0.90) !important;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+}
+
+.navbar .menu-link:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 165, 0, 0.25);
+    transform: translateY(-1px);
+}
+
+.navbar .menu-link.active {
+    color: #ffffff !important;
+    background-color: #f58220;
+    font-weight: 700;
+}
+
+.navbar-brand {
+    letter-spacing: 0.3px;
+}
+
+.navbar .btn-danger:hover {
+    background-color: #bb2d3b !important;
+}
+
+

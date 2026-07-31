@@ -1,0 +1,49 @@
+@model IEnumerable<SistemaSeguimientoTickets.ViewModels.AlertaSLAViewModel>
+
+@{
+    ViewData["Title"] = "Alertas SLA";
+}
+
+<h2 class="bg-secondary text-white p-2">Alertas SLA</h2>
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary mb-3">
+    Volver al Dashboard
+</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Ticket</th>
+            <th>Asunto</th>
+            <th>Estado</th>
+            <th>Prioridad</th>
+            <th>Fecha Ticket</th>
+            <th>Fecha Límite</th>
+            <th>Horas Restantes</th>
+            <th>Alerta</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var clase = item.TipoAlerta == "Vencido" ? "table-danger" : "table-warning";
+
+            <tr class="@clase">
+                <td>@item.NumeroTicket</td>
+                <td>@item.Asunto</td>
+                <td>@item.Estado</td>
+                <td>@item.Prioridad</td>
+                <td>@item.FechaTicket.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@item.FechaLimite.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@item.HorasRestantes.ToString("0.00")</td>
+                <td>@item.TipoAlerta</td>
+                <td>
+                    <a asp-controller="Tickets" asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">
+                        Ver
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

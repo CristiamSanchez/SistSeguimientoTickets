@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SistemaSeguimientoTickets</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SistemaSeguimientoTickets.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark navbar-bnd shadow-sm mb-3">
+                <div class="container-fluid">
+                    <a class="navbar-brand fw-bold" asp-area="" asp-controller="Tickets" asp-action="Index">
+                        🎫 Sistema Tickets 
+                    </a>
+
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                        <ul class="navbar-nav flex-grow-1">
+
+                            @if (User.Identity != null && User.Identity.IsAuthenticated)
+                            {
+                                <li class="nav-item  me-2">
+                                    <a class="nav-link menu-link" asp-controller="Home" asp-action="Index">
+                                        📊 Inicio
+                                    </a>
+                                </li>
+
+                                <li class="nav-item  me-2">
+                                    <a class="nav-link menu-link" asp-controller="Tickets" asp-action="Index">
+                                        📋 Tickets
+                                    </a>
+                                </li>
+
+                                @if (User.IsInRole("SUPER_ADMIN"))
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link menu-link" asp-controller="Usuarios" asp-action="Index">
+                                            👥 Usuarios
+                                        </a>
+                                    </li>
+                                }
+                            }
+                        </ul>
+
+                        <ul class="navbar-nav">
+                            @if (User.Identity != null && User.Identity.IsAuthenticated)
+                            {
+                                <li class="nav-item">
+                                    <span class="nav-link text-white">
+                                        👤 @User.Identity.Name
+                                    </span>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link btn btn-danger text-white px-3 ms-2"
+                                    asp-controller="Account"
+                                    asp-action="Logout">
+                                        Cerrar sesión
+                                    </a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link btn btn-success text-white px-3"
+                                    asp-controller="Account"
+                                    asp-action="Login">
+                                        Iniciar sesión
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container text-center bg-dark text-white py-3">
+            &copy; 2026 - Sistema de Seguimiento de Tickets - Desarrollado por Cristiam Sanchez
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const currentPath = window.location.pathname.toLowerCase();
+
+            document.querySelectorAll(".menu-link").forEach(link => {
+                const controller = link.getAttribute("data-controller")?.toLowerCase();
+
+                if (controller && currentPath.startsWith("/" + controller)) {
+                    link.classList.add("active");
+                }
+
+                if (controller === "home" && (currentPath === "/" || currentPath.startsWith("/home"))) {
+                    link.classList.add("active");
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+@model IEnumerable<SistemaSeguimientoTickets.ViewModels.UsuarioIndexViewModel>
+
+@{
+    ViewData["Title"] = "Usuarios";
+}
+
+<h2 class="bg-secondary text-white p-2">Usuarios</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">Nuevo Usuario</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Correo</th>
+             <th>Rol</th>
+            <th>Activo</th>
+            <th>Fecha Creación</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var usuario in Model)
+        {
+            <tr>
+                <td>@usuario.NombreCompleto</td>
+                <td>@usuario.Email</td>
+                <td>@usuario.Rol</td>
+                <td>@(usuario.Activo ? "Sí" : "No")</td>
+                <td>@usuario.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>
+                    <a asp-action="CambiarPassword" asp-route-id="@usuario.Id" class="btn btn-warning btn-sm">
+                        Cambiar contraseña
+                    </a>
+                    @if (usuario.Activo)
+                    {
+                        <a asp-action="CambiarEstado" asp-route-id="@usuario.Id" class="btn btn-danger btn-sm">
+                            Desactivar
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-action="CambiarEstado" asp-route-id="@usuario.Id" class="btn btn-success btn-sm">
+                            Activar
+                        </a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

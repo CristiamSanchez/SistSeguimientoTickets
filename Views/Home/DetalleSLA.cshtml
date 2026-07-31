@@ -1,0 +1,54 @@
+@model IEnumerable<SistemaSeguimientoTickets.ViewModels.DetalleSLAViewModel>
+
+@{
+    ViewData["Title"] = "Detalle SLA";
+}
+
+<h2 class="text-white bg-secondary">Detalle SLA</h2>
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary mb-3">
+    Volver al Dashboard
+</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Ticket</th>
+            <th>Asunto</th>
+            <th>Estado</th>
+            <th>Prioridad</th>
+            <th>Fecha Ticket</th>
+            <th>Horas SLA</th>
+            <th>Fecha Límite</th>
+            <th>Fecha Cierre</th>
+            <th>Estado SLA</th>
+            <th>Horas Restantes / Vencidas</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var claseEstado = item.EstadoSLA switch
+            {
+                "Vencido" => "table-danger",
+                "Dentro SLA" => "table-success",
+                "Cerrado dentro SLA" => "table-success",
+                "Cerrado fuera SLA" => "table-warning",
+                _ => ""
+            };
+
+            <tr class="@claseEstado">
+                <td>@item.NumeroTicket</td>
+                <td>@item.Asunto</td>
+                <td>@item.Estado</td>
+                <td>@item.Prioridad</td>
+                <td>@item.FechaTicket.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@item.HorasSLA</td>
+                <td>@(item.FechaLimite?.ToString("dd/MM/yyyy HH:mm") ?? "Sin SLA")</td>
+                <td>@(item.FechaCierre?.ToString("dd/MM/yyyy HH:mm") ?? "Pendiente")</td>
+                <td>@item.EstadoSLA</td>
+                <td>@(item.HorasDiferencia?.ToString("0.00") ?? "-")</td>
+            </tr>
+        }
+    </tbody>
+</table>

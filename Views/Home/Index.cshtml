@@ -1,0 +1,99 @@
+﻿@{
+    ViewData["Title"] = "Dashboard SLA";
+}
+
+<h2 class="bg-secondary text-white p-2">Dashboard SLA</h2>
+
+<a asp-controller="Home" asp-action="DetalleSLA" class="btn btn-info mb-3">
+    Ver Detalle SLA
+</a>
+<a asp-controller="Home" asp-action="AlertasSLA" class="btn btn-warning mb-3">
+    Ver Alertas SLA
+</a>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h6>Total Tickets</h6>
+                <h2>@ViewBag.TotalTickets</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm border-danger">
+            <div class="card-body">
+                <h6>Tickets Vencidos</h6>
+                <h2 class="text-danger">@ViewBag.TicketsVencidos</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm border-warning">
+            <div class="card-body">
+                <h6>Próximos a Vencer</h6>
+                <h2 class="text-warning">@ViewBag.ProximosVencer</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm border-success">
+            <div class="card-body">
+                <h6>Cumplimiento SLA</h6>
+                <h2 class="text-success">@ViewBag.PorcentajeCumplimiento%</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header">
+        Tickets por Prioridad
+    </div>
+    <div class="card-body">
+        <canvas id="ticketsPrioridadChart"></canvas>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const prioridades = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.Prioridades));
+        const totalPorPrioridad = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.TotalPorPrioridad));
+        const vencidosPorPrioridad = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.VencidosPorPrioridad));
+
+        const ctx = document.getElementById('ticketsPrioridadChart');
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: prioridades,
+                datasets: [
+                    {
+                        label: 'Total Tickets',
+                        data: totalPorPrioridad
+                    },
+                    {
+                        label: 'Vencidos',
+                        data: vencidosPorPrioridad
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+}

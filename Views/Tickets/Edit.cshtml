@@ -1,0 +1,213 @@
+@model SistemaSeguimientoTickets.Models.TicketASeguir
+
+@{
+    ViewData["Title"] = "Editar Ticket";
+}
+
+<div class="ticket-edit-page">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="ticket-edit-title mb-0">Editar Ticket</h2>
+        <span class="ticket-chip">ID #@Model.Id</span>
+    </div>
+
+    <form asp-action="Edit" method="post" class="ticket-edit-form">
+        <input type="hidden" asp-for="Id" />
+
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+        <section class="ticket-section">
+            <h5 class="ticket-section-title">Datos Principales</h5>
+            <div class="row g-3">
+                <div class="col-12 col-md-4">
+                    <label asp-for="NumeroTicket" class="form-label">Numero de Ticket</label>
+                    <input asp-for="NumeroTicket" class="form-control" />
+                    <span asp-validation-for="NumeroTicket" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <label asp-for="IdEstado" class="form-label">Estado</label>
+                    <select asp-for="IdEstado" asp-items="ViewBag.Estados" class="form-select"></select>
+                    <span asp-validation-for="IdEstado" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <label asp-for="IdPrioridad" class="form-label">Prioridad</label>
+                    <select asp-for="IdPrioridad" asp-items="ViewBag.Prioridades" class="form-select">
+                        <option value="">Seleccione una prioridad</option>
+                    </select>
+                    <span asp-validation-for="IdPrioridad" class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Asunto" class="form-label">Asunto</label>
+                    <input asp-for="Asunto" class="form-control" />
+                    <span asp-validation-for="Asunto" class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="DescTicket" class="form-label">Descripcion</label>
+                    <textarea asp-for="DescTicket" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="DescTicket" class="text-danger"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="ticket-section">
+            <h5 class="ticket-section-title">Contexto</h5>
+            <div class="row g-3">
+                <div class="col-12 col-md-6">
+                    <label asp-for="Solicitante" class="form-label">Solicitante</label>
+                    <input asp-for="Solicitante" class="form-control" />
+                    <span asp-validation-for="Solicitante" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label asp-for="NomCreoTicket" class="form-label">Nombre del Creador</label>
+                    <input asp-for="NomCreoTicket" class="form-control" />
+                    <span asp-validation-for="NomCreoTicket" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label asp-for="IdProductoModulo" class="form-label">Producto / Modulo</label>
+                    <select asp-for="IdProductoModulo" asp-items="ViewBag.ProductosModulos" class="form-select">
+                        <option value="">Seleccione un producto/modulo</option>
+                    </select>
+                    <span asp-validation-for="IdProductoModulo" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label asp-for="EnlaceReferencia" class="form-label">Enlace de Referencia</label>
+                    <input asp-for="EnlaceReferencia" class="form-control" />
+                    <span asp-validation-for="EnlaceReferencia" class="text-danger"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="ticket-section">
+            <h5 class="ticket-section-title">Fechas y Seguimiento</h5>
+            <div class="row g-3">
+                <div class="col-12 col-md-4">
+                    <label asp-for="FechaTicket" class="form-label">Fecha del Ticket</label>
+                    <input asp-for="FechaTicket" type="datetime-local" class="form-control" />
+                    <span asp-validation-for="FechaTicket" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <label asp-for="FechaPrimeraRespuesta" class="form-label">Fecha Primera Respuesta</label>
+                    <input asp-for="FechaPrimeraRespuesta" type="datetime-local" class="form-control" />
+                    <span asp-validation-for="FechaPrimeraRespuesta" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <label asp-for="FechaCierre" class="form-label">Fecha Cierre</label>
+                    <input asp-for="FechaCierre" type="datetime-local" class="form-control" />
+                    <span asp-validation-for="FechaCierre" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label asp-for="Observaciones" class="form-label">Observaciones</label>
+                    <textarea asp-for="Observaciones" class="form-control" rows="2"></textarea>
+                    <span asp-validation-for="Observaciones" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label class="form-label">Comentario del Cambio</label>
+                    <textarea name="comentarioCambio" class="form-control" rows="2"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <div class="ticket-actions-sticky">
+            <button type="submit" class="btn btn-success px-4">Guardar Cambios</button>
+            <a asp-action="Index" class="btn btn-outline-secondary px-4">Volver</a>
+        </div>
+    </form>
+</div>
+
+<style>
+    .ticket-edit-page {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding-bottom: 72px;
+    }
+
+    .ticket-edit-title {
+        background: linear-gradient(90deg, #1f4f8f, #2b6cb0);
+        color: #fff;
+        padding: 0.65rem 1rem;
+        border-radius: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+    }
+
+    .ticket-chip {
+        background: #e9f2ff;
+        color: #1f4f8f;
+        border: 1px solid #b8d3f5;
+        border-radius: 999px;
+        padding: 0.3rem 0.8rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .ticket-section {
+        background: #fff;
+        border: 1px solid #dbe6f3;
+        border-radius: 0.75rem;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 2px 10px rgba(16, 42, 67, 0.05);
+    }
+
+    .ticket-section-title {
+        margin-bottom: 0.9rem;
+        color: #1f4f8f;
+        font-weight: 700;
+        border-bottom: 1px dashed #c7d9ee;
+        padding-bottom: 0.45rem;
+    }
+
+    .ticket-edit-form .form-label {
+        font-weight: 600;
+        margin-bottom: 0.35rem;
+        color: #213547;
+    }
+
+    .ticket-edit-form .form-control,
+    .ticket-edit-form .form-select {
+        border-radius: 0.55rem;
+        border-color: #cfdbe8;
+    }
+
+    .ticket-actions-sticky {
+        position: sticky;
+        bottom: 0;
+        z-index: 10;
+        display: flex;
+        gap: 0.7rem;
+        justify-content: flex-end;
+        padding: 0.8rem;
+        background: rgba(255, 255, 255, 0.93);
+        border: 1px solid #dbe6f3;
+        border-radius: 0.75rem;
+        backdrop-filter: blur(2px);
+    }
+
+    @@media (max-width: 767.98px) {
+        .ticket-edit-title {
+            width: 100%;
+        }
+
+        .ticket-actions-sticky {
+            justify-content: stretch;
+        }
+
+        .ticket-actions-sticky .btn {
+            flex: 1;
+        }
+    }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

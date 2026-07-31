@@ -1,0 +1,220 @@
+@model IEnumerable<SistemaSeguimientoTickets.Models.TicketASeguir>
+
+@{
+    ViewData["Title"] = "Tickets";
+}
+
+<h2 class="bg-secondary text-white p-2">Tickets Registrados</h2>
+
+<div class="card mb-3 shadow-sm">
+    <div class="card-header">
+        Filtros de búsqueda
+    </div>
+
+    <div class="card-body">
+        <form method="get" asp-action="Index">
+            <div class="row">
+                <div class="col-md-3 mb-2">
+                    <label class="form-label">Buscar</label>
+                    <input type="text" name="busqueda" value="@ViewBag.Busqueda" class="form-control"
+                           placeholder="Ticket, asunto o creador" />
+                </div>
+
+                <div class="col-md-2 mb-2">
+                    <label class="form-label">Estado</label>
+                    <select name="idEstado" class="form-select">
+                        <option value="">Todos</option>
+                        @foreach (var estado in ViewBag.Estados)
+                        {
+                            if (ViewBag.IdEstado != null && ViewBag.IdEstado == estado.IdEstado)
+                            {
+                                <option value="@estado.IdEstado" selected>@estado.DescEstado</option>
+                            }
+                            else
+                            {
+                                <option value="@estado.IdEstado">@estado.DescEstado</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2 mb-2">
+                    <label class="form-label">Semáforo SLA</label>
+                    <select name="semaforoSLA" class="form-select">
+                        <option value="">Todos</option>
+                        <option value="Verde" selected="@(ViewBag.SemaforoSLA == "Verde")">Verde</option>
+                        <option value="Amarillo" selected="@(ViewBag.SemaforoSLA == "Amarillo")">Amarillo</option>
+                        <option value="Rojo" selected="@(ViewBag.SemaforoSLA == "Rojo")">Rojo</option>
+                        <option value="Finalizado" selected="@(ViewBag.SemaforoSLA == "Finalizado")">Finalizado</option>
+                        <option value="Sin SLA" selected="@(ViewBag.SemaforoSLA == "Sin SLA")">Sin SLA</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2 mb-2">
+                    <label class="form-label">Prioridad</label>
+                    <select name="idPrioridad" class="form-select">
+                        <option value="">Todas</option>
+                        @foreach (var prioridad in ViewBag.Prioridades)
+                        {
+                            if (ViewBag.IdPrioridad != null && ViewBag.IdPrioridad == prioridad.IdPrioridad)
+                            {
+                                <option value="@prioridad.IdPrioridad" selected>@prioridad.DescPrioridad</option>
+                            }
+                            else
+                            {
+                                <option value="@prioridad.IdPrioridad">@prioridad.DescPrioridad</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2 mb-2">
+                    <label class="form-label">Desde</label>
+                    <input type="date" name="fechaDesde" value="@ViewBag.FechaDesde" class="form-control" />
+                </div>
+
+                <div class="col-md-2 mb-2">
+                    <label class="form-label">Hasta</label>
+                    <input type="date" name="fechaHasta" value="@ViewBag.FechaHasta" class="form-control" />
+                </div>
+
+                <div class="col-md-1 mb-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">
+                        Filtrar
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-2">
+                <a asp-action="Index" class="btn btn-secondary btn-sm">
+                    Limpiar filtros
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-3">
+
+    <div class="card-body">
+
+        <div class="row align-items-center">
+
+            <!-- Botones -->
+            <div class="col-md-9">
+
+                @if (User.IsInRole("SUPER_ADMIN") || User.IsInRole("ADMINISTRADOR"))
+                {
+                    <a asp-action="Create" class="btn btn-primary fw-bold">
+                        ➕ Nuevo Ticket
+                    </a>
+                }
+
+                <a asp-action="Index" class="btn btn-secondary fw-bold">
+                    🔄 Actualizar
+                </a>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-info text-white fw-bold">
+                    📊 Dashboard
+                </a>
+                   
+                <a asp-action="ExportarExcel"
+                    asp-route-busqueda="@ViewBag.Busqueda"
+                    asp-route-idEstado="@ViewBag.IdEstado"
+                    asp-route-idPrioridad="@ViewBag.IdPrioridad"
+                    asp-route-fechaDesde="@ViewBag.FechaDesde"
+                    asp-route-fechaHasta="@ViewBag.FechaHasta"
+                    asp-route-solicitante="@ViewBag.Solicitante"
+                    asp-route-semaforoSLA="@ViewBag.SemaforoSLA"
+                    class="btn btn-success fw-bold">
+                    📥 Exportar Excel
+                </a>
+
+            </div>
+
+            <!-- Contador -->
+            <div class="col-md-3 text-end">
+
+                <span class="badge bg-success fs-6 p-2">
+                    Registros: @Model.Count()
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Ticket</th>
+            <th>Asunto</th>
+            <th>Estado</th>
+            <th>Prioridad</th>
+            <th>Fecha Ticket</th>
+            <th>Producto/Módulo</th>
+            <th>Semáforo SLA</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.NumeroTicket</td>
+                <td>@item.Asunto</td>
+                <td>@item.EstadoTicket?.DescEstado</td>
+                <td>@item.PrioridadTicket?.DescPrioridad</td>
+                <td>@item.FechaTicket.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@item.ProductoModulo?.NombreProductoModulo</td>
+                @{
+                var estado = item.EstadoTicket?.DescEstado?.Trim().ToLower();
+
+                    var esFinalizado =
+                        estado == "cerrado" ||
+                        estado == "resuelta" ||
+                        estado == "resuelto" ||
+                        estado == "anulada" ||
+                        estado == "anulado";
+
+                    var semaforo = item.FechaCierre != null || esFinalizado ? "Finalizado" :
+                                item.PrioridadTicket?.TiempoMaximoSolucionHoras == null ? "Sin SLA" :
+                                DateTime.Now > item.FechaTicket.AddHours(item.PrioridadTicket.TiempoMaximoSolucionHoras.Value) ? "Rojo" :
+                                ((DateTime.Now - item.FechaTicket).TotalHours / item.PrioridadTicket.TiempoMaximoSolucionHoras.Value) * 100 >= 80 ? "Amarillo" :
+                                "Verde";
+
+                            var claseSemaforo = semaforo switch
+                            {
+                                "Rojo" => "badge bg-danger",
+                                "Amarillo" => "badge bg-warning text-dark",
+                                "Verde" => "badge bg-success",
+                                "Finalizado" => "badge bg-secondary",
+                                "Sin SLA" => "badge bg-light text-dark",
+                                _ => "badge bg-light text-dark"
+                            };
+                }
+                <td>
+                    <span class="@claseSemaforo">@semaforo</span>
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info border btn-sm fw-semibold text-dark">
+                        Detalles
+                    </a>
+
+                    @if (User.IsInRole("SUPER_ADMIN") || User.IsInRole("ADMINISTRADOR"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm fw-semibold text-success">
+                            Editar
+                        </a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
