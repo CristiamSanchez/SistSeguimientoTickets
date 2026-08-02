@@ -9,5 +9,4 @@ obj/
 *.sqlite
 *.pdb
 .DS_Store
-.env 
-appsettings.Development.json
+.env

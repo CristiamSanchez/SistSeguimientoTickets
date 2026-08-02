@@ -44,7 +44,7 @@ services:
       ASPNETCORE_URLS: http://+:8080
       ConnectionStrings__DefaultConnection: "Server=db,1433;Database=SISTEMA_SEGUIMIENTOTICKETS;User Id=sa;Password=YourStrong!Passw0rd;TrustServerCertificate=True;Encrypt=False;"
     ports:
-      - "8080:8080"
+      - "8081:8080"
     restart: on-failure
 
 volumes:

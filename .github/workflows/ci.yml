@@ -24,5 +24,8 @@ jobs:
       - name: Build
         run: dotnet build --configuration Release --no-restore
 
-      - name: Docker compose build
-        run: docker compose -f docker-compose.yml build
+      - name: Validate docker compose configuration
+        run: docker compose -f docker-compose.yml config >/dev/null
+
+      - name: Build Docker image
+        run: docker compose -f docker-compose.yml build app
